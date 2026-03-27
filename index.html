@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision 2036 Virtual Exhibition Booth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link rel="icon" href="data:," />
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/"
+            }
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="layer loader">
+        <div class="loader-content">
+            <h1 class="glow-text">VISION 2036</h1>
+            <p>Loading Virtual Experience...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <p id="progress-text">0%</p>
+            <!-- Enter Button appears after loading -->
+            <button id="enter-btn" class="hidden glass-btn">Enter Booth</button>
+        </div>
+    </div>
+
+    <!-- UI Overlay (Controls hints) -->
+    <div id="ui-layer" class="layer ui-overlay hidden">
+        <div class="crosshair"></div>
+        <div class="controls-hint glass-panel">
+            <p><strong>W A S D</strong> to Walk</p>
+            <p><strong>Mouse</strong> to Look</p>
+            <p><strong>Click</strong> to Interact</p>
+            <p><strong>ESC</strong> to Unlock Mouse</p>
+        </div>
+
+        <!-- Back Button for camera fly-backs -->
+        <button id="back-btn" class="glass-btn floating-top hidden">← Back to Free Roam</button>
+    </div>
+
+    <!-- 3D Tracking Labels Layer -->
+    <div id="labels-layer" class="layer labels-layer"></div>
+
+    <!-- Interactive Popups -->
+    <div id="popup-layer" class="layer popup-layer hidden">
+        <div class="glass-panel main-popup">
+            <button id="close-popup-btn" class="icon-btn close-btn">✕</button>
+
+            <!-- Video Container -->
+            <div id="video-container" class="popup-content hidden">
+                <video id="video-player" controls preload="metadata">
+                    <source src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <!-- Generic Info Container -->
+            <div id="info-container" class="popup-content hidden">
+                <h2 id="info-title">Interactive Display</h2>
+                <p id="info-desc">Discover the future of Vision 2036.</p>
+                <a id="info-link" href="#" target="_blank" class="glow-link">Learn More</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
