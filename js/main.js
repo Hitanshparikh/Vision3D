@@ -2,12 +2,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // --- Scene & Core ---
-let scene, camera, renderer, controls, composer;
+let scene, camera, renderer, controls;
 let raycaster = new THREE.Raycaster();
 let moveRaycaster = new THREE.Raycaster(); // For floor collision
 let mouse = new THREE.Vector2();
@@ -75,18 +72,6 @@ function init() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
-
-    // --- Post-Processing Details ---
-    const renderScene = new RenderPass(scene, camera);
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
-    bloomPass.threshold = 0.2; // Lower threshold to make more items glow
-    bloomPass.strength = 1.8; // Increased for extra highlight glow
-    bloomPass.radius = 0.8;
-
-
-    composer = new EffectComposer(renderer);
-    composer.addPass(renderScene);
-    composer.addPass(bloomPass);
 
     document.getElementById('canvas-container').appendChild(renderer.domElement);
 
@@ -216,15 +201,6 @@ function loadModel() {
 
                         // Save original emissive color for hover effect
                         child.userData.originalEmissive = child.material.emissive ? child.material.emissive.clone() : new THREE.Color(0x000000);
-
-                        // Add permanent pulsating glow to base material to signify it's interactive
-                        gsap.to(child.material.emissive, {
-                            r: 0.15, g: 0.35, b: 0.35,
-                            duration: 1.5,
-                            yoyo: true,
-                            repeat: -1,
-                            ease: "sine.inOut"
-                        });
 
                         // Create HTML Label
                         const labelEl = document.createElement('div');
@@ -519,7 +495,6 @@ function onWindowResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    composer.setSize(window.innerWidth, window.innerHeight);
 }
 
 // --- Render Loop ---
@@ -591,6 +566,5 @@ function animate() {
     });
 
     prevTime = time;
-    // renderer.render(scene, camera); // Replace with composer
-    composer.render();
+    renderer.render(scene, camera);
 }
